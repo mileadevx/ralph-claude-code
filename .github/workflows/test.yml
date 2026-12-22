@@ -19,7 +19,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
     - uses: actions/checkout@v3
@@ -50,7 +50,7 @@ jobs:
         echo "✅ Unit tests passed" >> $GITHUB_STEP_SUMMARY
 
   coverage:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: test
 
     steps:
