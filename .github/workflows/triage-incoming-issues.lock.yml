@@ -41,7 +41,7 @@ run-name: "Issue Triage Assistant"
 
 jobs:
   activation:
-    runs-on: ubuntu-slim
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -239,7 +239,7 @@ jobs:
 
   agent:
     needs: activation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
       contents: read
@@ -908,7 +908,7 @@ jobs:
       - detection
       - safe_outputs
     if: (always()) && (needs.agent.result != 'skipped')
-    runs-on: ubuntu-slim
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       discussions: write
@@ -1001,7 +1001,7 @@ jobs:
   detection:
     needs: agent
     if: needs.agent.outputs.output_types != '' || needs.agent.outputs.has_patch == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions: {}
     timeout-minutes: 10
     outputs:
@@ -1102,7 +1102,7 @@ jobs:
       - agent
       - detection
     if: ((!cancelled()) && (needs.agent.result != 'skipped')) && (needs.detection.outputs.success == 'true')
-    runs-on: ubuntu-slim
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       discussions: write
